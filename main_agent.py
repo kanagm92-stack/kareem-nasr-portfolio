@@ -136,6 +136,10 @@ def cmd_rebuild() -> None:
         f'            <span class="icon">🌍</span>\n'
         f'            <span><span class="label">Nationality</span><br>{info["nationality"]}</span>\n'
         f'          </div>\n'
+        f'          <div class="contact-item">\n'
+        f'            <span class="icon">💼</span>\n'
+        f'            <span><span class="label">Portfolio</span><br><a href="{info["portfolio_url"]}" target="_blank" style="color:var(--charcoal);text-decoration:none;border-bottom:1px dashed var(--terracotta);">Visit Website →</a></span>\n'
+        f'          </div>\n'
     )
 
     # ── Sidebar: Software skill bars ──
