@@ -1,0 +1,142 @@
+{
+  "personal_info": {
+    "name": "Kareem Nasr",
+    "title": "Senior Interior Designer",
+    "email": "Kareem92nasr@yahoo.com",
+    "phone": "+971 50 367 7842",
+    "location": "Fujairah, Dubai, UAE",
+    "nationality": "Egyptian",
+    "linkedin": "",
+    "portfolio_url": ""
+  },
+  "professional_summary": "Senior Interior Designer with 12+ years of experience delivering high-end residential, F&B, and hospitality projects across Egypt and the UAE. Proven track record of managing full project lifecycles — from conceptual design and space planning through to on-site supervision and handover. Skilled in 3D visualization, material sourcing, budget management, and cross-functional team leadership. Committed to creating functional, aesthetic spaces that align with client vision, timelines, and commercial constraints.",
+  "core_competencies": [
+    "Space Planning & Layout Design",
+    "3D Modeling & Photorealistic Rendering",
+    "Material Selection & Finishing",
+    "Client Presentation & Negotiation",
+    "Project Management & Site Supervision",
+    "AutoCAD & BIM Coordination",
+    "Budget Estimation & Cost Control",
+    "Furniture Design & FF&E Selection"
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Fine Arts in Interior Design",
+      "institution": "Faculty of Fine Arts, Alexandria University",
+      "period": "2009 – 2014",
+      "location": "Alexandria, Egypt"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Senior Interior Designer",
+      "company": "Dar Al Wafa Decor Contracting",
+      "period": "Sep 2021 – Present",
+      "location": "Khor Fakkan, Sharjah, UAE",
+      "highlights": [
+        "Led interior design for 15+ residential and hospitality projects from concept through handover, consistently delivering within budget and schedule",
+        "Developed full construction drawing sets (AutoCAD) and 3D visualizations (3DS Max + VRay) for client approvals and contractor execution",
+        "Managed material sourcing, FF&E selection, and procurement, reducing project material costs by up to 12% through strategic supplier negotiations",
+        "Coordinated with architects, MEP engineers, and contractors to resolve design clashes and ensure construction alignment",
+        "Supervised site installation teams of 10+ workers, ensuring quality standards and timeline adherence"
+      ]
+    },
+    {
+      "title": "Freelance Interior Designer",
+      "company": "Self-Employed",
+      "period": "2021 – Present",
+      "location": "Sharjah, UAE",
+      "highlights": [
+        "Delivered bespoke residential and commercial interior design solutions for private clients across the UAE",
+        "Produced concept sketches, mood boards, and 3D walkthroughs to communicate design intent and secure approvals",
+        "Managed end-to-end project delivery including procurement, contractor coordination, and final installation"
+      ]
+    },
+    {
+      "title": "Interior Designer",
+      "company": "Dar Al Emara / Decoratek",
+      "period": "Oct 2019 – Sep 2021",
+      "location": "Khor Fakkan, Sharjah, UAE",
+      "highlights": [
+        "Developed space planning concepts, color palettes, and textile presentations for luxury residential and commercial projects",
+        "Collaborated with lead architects to define architectural requirements and ensure design-build continuity",
+        "Conducted detailed material and finish reviews for contractor submissions, identifying and resolving discrepancies before procurement",
+        "Acted as purchasing agent for high-value FF&E, managing vendor relationships and delivery schedules",
+        "Oversaw on-site installation teams, ensuring design fidelity and resolving field issues in real time"
+      ]
+    },
+    {
+      "title": "Interior Designer",
+      "company": "LE.JARDIN Construction & Development",
+      "period": "Dec 2018 – Sep 2019",
+      "location": "Alexandria, Egypt",
+      "highlights": [
+        "Produced construction drawings and color boards for mixed-use residential and commercial projects",
+        "Delivered 2D/3D client presentations that improved proposal-to-project conversion rates",
+        "Reviewed and approved custom furniture shop drawings and landscape design plans"
+      ]
+    },
+    {
+      "title": "Interior Designer",
+      "company": "MRQ Architects",
+      "period": "Jun 2017 – Sep 2019",
+      "location": "Alexandria, Egypt",
+      "highlights": [
+        "Executed space planning, AutoCAD detailing, and 3D visualization for architectural interior packages",
+        "Collaborated with senior architects on material selection and specification writing"
+      ]
+    },
+    {
+      "title": "Interior Designer",
+      "company": "Treasure Trove Interior Design",
+      "period": "Dec 2015 – Jun 2017",
+      "location": "Alexandria, Egypt",
+      "highlights": [
+        "Designed and planned residential interiors including color boards, furniture layouts, and lighting schemes",
+        "Managed procurement and served as purchasing agent for materials, fixtures, and finishes",
+        "Supervised site workers and reviewed contractor material submissions for compliance with design specs"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "HK for Furniture",
+      "role": "Founder & Creative Director",
+      "period": "Sep 2018 – Present",
+      "description": "Founded and operate a custom furniture design and manufacturing business, overseeing design, production, and client relations."
+    }
+  ],
+  "technical_skills": {
+    "design_software": [
+      { "name": "Autodesk AutoCAD", "proficiency": "Expert" },
+      { "name": "Autodesk 3DS Max", "proficiency": "Expert" },
+      { "name": "VRay", "proficiency": "Expert" },
+      { "name": "Corona Renderer", "proficiency": "Advanced" },
+      { "name": "Adobe Photoshop CC", "proficiency": "Advanced" },
+      { "name": "Adobe Illustrator", "proficiency": "Intermediate" },
+      { "name": "SketchUp", "proficiency": "Intermediate" }
+    ],
+    "professional": [
+      "Space Planning",
+      "FF&E Selection & Procurement",
+      "Material Sourcing & Budgeting",
+      "Project Management",
+      "Site Supervision",
+      "Client Presentation",
+      "Vendor Negotiation"
+    ],
+    "soft_skills": [
+      "Team Collaboration",
+      "Problem Solving",
+      "Attention to Detail",
+      "Negotiation",
+      "Time Management",
+      "Cross-functional Communication"
+    ]
+  },
+  "languages": [
+    { "name": "Arabic", "level": "Native" },
+    { "name": "English", "level": "Professional Working (C1)" }
+  ]
+}

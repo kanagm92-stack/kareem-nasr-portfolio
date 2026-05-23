@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kareem Nasr — Senior Interior Designer CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf7f2; --cream-dark: #f3ede6;
+      --terracotta: #c97d60; --bronze: #b8860b;
+      --charcoal: #3d3534; --warm-gray: #6b5e5a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #e8e2da; color: var(--charcoal); line-height: 1.65; padding: 32px 16px; }
+    .container { max-width: 920px; margin: 0 auto; background: var(--cream); box-shadow: 0 4px 24px rgba(61,53,52,0.06); border-radius: 6px; overflow: hidden; display: flex; flex-wrap: wrap; }
+    .sidebar { width: 34%; background: var(--cream-dark); padding: 40px 28px; border-right: 1px solid rgba(201,125,96,0.15); }
+    .sidebar-inner { position: sticky; top: 20px; }
+    .profile-mono { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--terracotta), var(--bronze)); display: flex; align-items: center; justify-content: center; font-size: 2.6rem; font-weight: 600; color: #fff; font-family: 'Cormorant Garamond', serif; margin: 0 auto 20px; box-shadow: 0 6px 20px rgba(201,125,96,0.25); animation: fadeSlideIn 0.8s ease forwards; }
+    @keyframes fadeSlideIn { 0% { opacity: 0; transform: translateX(-30px); } 100% { opacity: 1; transform: translateX(0); } }
+    .sb-section { margin-bottom: 28px; opacity: 0; transform: translateX(-24px); animation: fadeSlideIn 0.6s ease forwards; }
+    .sb-section:nth-child(2) { animation-delay: 0.1s; }
+    .sb-section:nth-child(3) { animation-delay: 0.2s; }
+    .sb-section:nth-child(4) { animation-delay: 0.3s; }
+    .sb-section:nth-child(5) { animation-delay: 0.4s; }
+    .sb-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; color: var(--terracotta); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; padding-bottom: 6px; position: relative; }
+    .sb-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 30px; height: 2px; background: var(--bronze); }
+    .contact-item { display: flex; gap: 10px; font-size: 0.82rem; color: var(--warm-gray); padding: 5px 0; align-items: flex-start; }
+    .contact-item .icon { width: 18px; text-align: center; flex-shrink: 0; color: var(--terracotta); font-size: 0.85rem; }
+    .contact-item .label { font-weight: 600; color: var(--charcoal); }
+    .skill-bar-group { margin-bottom: 6px; }
+    .skill-bar-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 3px; }
+    .skill-bar-label .name { color: var(--charcoal); font-weight: 500; }
+    .skill-bar-label .pct { color: var(--warm-gray); font-size: 0.75rem; }
+    .skill-bar-track { width: 100%; height: 5px; background: rgba(201,125,96,0.12); border-radius: 3px; overflow: hidden; }
+    .skill-bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--terracotta), var(--bronze)); width: 0; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .comp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .comp-tag { padding: 4px 12px; background: rgba(201,125,96,0.08); border: 1px solid rgba(201,125,96,0.25); border-radius: 20px; font-size: 0.72rem; color: var(--charcoal); font-weight: 500; opacity: 0; transform: scale(0.85); animation: tagPop 0.4s ease forwards; }
+    .comp-tag:nth-child(1) { animation-delay: 0.1s; }
+    .comp-tag:nth-child(2) { animation-delay: 0.15s; }
+    .comp-tag:nth-child(3) { animation-delay: 0.2s; }
+    .comp-tag:nth-child(4) { animation-delay: 0.25s; }
+    .comp-tag:nth-child(5) { animation-delay: 0.3s; }
+    .comp-tag:nth-child(6) { animation-delay: 0.35s; }
+    .comp-tag:nth-child(7) { animation-delay: 0.4s; }
+    .comp-tag:nth-child(8) { animation-delay: 0.45s; }
+    @keyframes tagPop { 0% { opacity: 0; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1); } }
+    .lang-item { font-size: 0.85rem; padding: 4px 0; color: var(--charcoal); }
+    .lang-item strong { color: var(--terracotta); font-weight: 600; }
+    .lang-item .level { color: var(--warm-gray); font-size: 0.8rem; }
+    .main { width: 66%; padding: 40px 40px 36px; }
+    .cv-header { margin-bottom: 28px; opacity: 0; animation: fadeSlideIn 0.7s ease forwards; }
+    .cv-header h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 700; color: var(--charcoal); letter-spacing: -0.5px; margin-bottom: 2px; }
+    .cv-header .title { font-size: 1rem; font-weight: 500; color: var(--terracotta); margin-bottom: 10px; }
+    .header-line { position: relative; height: 3px; margin-top: 4px; overflow: hidden; }
+    .header-line::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 100%; background: linear-gradient(90deg, var(--terracotta), var(--bronze), transparent); animation: lineDraw 1s ease forwards; transform-origin: left; }
+    @keyframes lineDraw { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+    .cv-section { margin-bottom: 26px; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .cv-section.visible { opacity: 1; transform: translateY(0); }
+    .cv-section-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--charcoal); text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: 14px; padding-bottom: 8px; position: relative; overflow: hidden; }
+    .cv-section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--terracotta); transition: width 0.7s ease; }
+    .cv-section.visible .cv-section-title::after { width: 50px; }
+    .summary-text { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.8; }
+    .exp-item { position: relative; padding-left: 20px; padding-bottom: 22px; margin-bottom: 20px; border-left: 2px solid rgba(201,125,96,0.2); transition: border-color 0.6s ease; }
+    .exp-item:last-child { padding-bottom: 0; margin-bottom: 0; }
+    .exp-item.visible { border-left-color: var(--terracotta); }
+    .exp-item::before { content: ''; position: absolute; left: -5px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--cream); border: 2px solid var(--terracotta); transition: background 0.4s ease, transform 0.4s ease; }
+    .exp-item.visible::before { background: var(--terracotta); transform: scale(1.15); }
+    .exp-header { margin-bottom: 6px; }
+    .exp-header .exp-title { font-weight: 600; font-size: 0.95rem; color: var(--charcoal); }
+    .exp-header .exp-company { font-weight: 500; color: var(--terracotta); font-size: 0.88rem; }
+    .exp-header .exp-meta { font-size: 0.75rem; color: var(--warm-gray); margin-top: 2px; }
+    .exp-item ul { list-style: none; padding: 0; }
+    .exp-item ul li { font-size: 0.84rem; color: var(--warm-gray); padding: 2px 0 2px 16px; position: relative; line-height: 1.6; }
+    .exp-item ul li::before { content: "—"; position: absolute; left: 0; color: var(--bronze); opacity: 0.5; }
+    .edu-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; padding: 4px 0; }
+    .edu-item .edu-degree { font-weight: 600; font-size: 0.9rem; color: var(--charcoal); }
+    .edu-item .edu-meta { font-size: 0.78rem; color: var(--warm-gray); }
+    .footer-note { text-align: center; padding: 14px; font-size: 0.75rem; color: var(--warm-gray); border-top: 1px solid rgba(201,125,96,0.12); margin-top: 8px; width: 100%; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 10pt; }
+      .container { box-shadow: none; border-radius: 0; }
+      .sidebar { border-right: 1px solid #ddd; }
+      .profile-mono { animation: none !important; }
+      .sb-section { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .comp-tag { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .cv-section { opacity: 1 !important; transform: none !important; }
+      .exp-item { border-left-color: #ccc !important; }
+      .exp-item::before { background: #ccc !important; }
+      .header-line::before { animation: none !important; }
+      .cv-section-title::after { width: 50px !important; }
+    }
+    @media (max-width: 700px) {
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(201,125,96,0.15); }
+      .main { width: 100%; }
+      .cv-header h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <div class="sidebar-inner">
+        <div class="profile-mono">KN</div>
+        <div class="sb-section">
+          <div class="sb-title">Contact</div>
+          <div class="contact-item">
+            <span class="icon">✉</span>
+            <span><span class="label">Email</span><br>Kareem92nasr@yahoo.com</span>
+          </div>
+          <div class="contact-item">
+            <span class="icon">📞</span>
+            <span><span class="label">Phone</span><br>+971 50 367 7842</span>
+          </div>
+          <div class="contact-item">
+            <span class="icon">📍</span>
+            <span><span class="label">Location</span><br>Fujairah, Dubai, UAE</span>
+          </div>
+          <div class="contact-item">
+            <span class="icon">🌍</span>
+            <span><span class="label">Nationality</span><br>Egyptian</span>
+          </div>
+
+        </div>
+        <div class="sb-section">
+          <div class="sb-title">Software Skills</div>
+          <div class="skill-bar-group">
+            <div class="skill-bar-label">
+              <span class="name">Autodesk AutoCAD</span>
+              <span class="pct">95%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="95"></div>
+            </div>
+          </div>
+          <div class="skill-bar-group">
+            <div class="skill-bar-label">
+              <span class="name">Autodesk 3DS Max</span>
+              <span class="pct">95%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="95"></div>
+            </div>
+          </div>
+          <div class="skill-bar-group">
+            <div class="skill-bar-label">
+              <span class="name">VRay</span>
+              <span class="pct">95%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="95"></div>
+            </div>
+          </div>
+          <div class="skill-bar-group">
+            <div class="skill-bar-label">
+              <span class="name">Corona Renderer</span>
+              <span class="pct">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="80"></div>
+            </div>
+          </div>
+          <div class="skill-bar-group">
+            <div class="skill-bar-label">
+              <span class="name">Adobe Photoshop CC</span>
+              <span class="pct">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="80"></div>
+            </div>
+          </div>
+          <div class="skill-bar-group">
+            <div class="skill-bar-label">
+              <span class="name">Adobe Illustrator</span>
+              <span class="pct">65%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="65"></div>
+            </div>
+          </div>
+          <div class="skill-bar-group">
+            <div class="skill-bar-label">
+              <span class="name">SketchUp</span>
+              <span class="pct">65%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="65"></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="sb-section">
+          <div class="sb-title">Languages</div>
+          <div class="lang-item"><strong>Arabic</strong> <span class="level">— Native</span></div>
+          <div class="lang-item"><strong>English</strong> <span class="level">— Professional Working (C1)</span></div>
+        </div>
+        <div class="sb-section">
+          <div class="sb-title">Competencies</div>
+          <div class="comp-tags">
+            <span class="comp-tag">Space Planning & Layout Design</span>
+            <span class="comp-tag">3D Modeling & Photorealistic Rendering</span>
+            <span class="comp-tag">Material Selection & Finishing</span>
+            <span class="comp-tag">Client Presentation & Negotiation</span>
+            <span class="comp-tag">Project Management & Site Supervision</span>
+            <span class="comp-tag">AutoCAD & BIM Coordination</span>
+            <span class="comp-tag">Budget Estimation & Cost Control</span>
+            <span class="comp-tag">Furniture Design & FF&E Selection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="cv-header">
+        <h1>Kareem Nasr</h1>
+        <div class="title">Senior Interior Designer</div>
+        <div class="header-line"></div>
+      </div>
+      <div class="cv-section">
+        <div class="cv-section-title">Professional Summary</div>
+        <p class="summary-text">Senior Interior Designer with 12+ years of experience delivering high-end residential, F&B, and hospitality projects across Egypt and the UAE. Proven track record of managing full project lifecycles — from conceptual design and space planning through to on-site supervision and handover. Skilled in 3D visualization, material sourcing, budget management, and cross-functional team leadership. Committed to creating functional, aesthetic spaces that align with client vision, timelines, and commercial constraints.</p>
+      </div>
+      <div class="cv-section">
+        <div class="cv-section-title">Experience</div>
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Senior Interior Designer</div>
+            <div class="exp-company">Dar Al Wafa Decor Contracting</div>
+            <div class="exp-meta">Sep 2021 – Present · Khor Fakkan, Sharjah, UAE</div>
+          </div>
+          <ul>
+            <li>Led interior design for 15+ residential and hospitality projects from concept through handover, consistently delivering within budget and schedule</li>
+            <li>Developed full construction drawing sets (AutoCAD) and 3D visualizations (3DS Max + VRay) for client approvals and contractor execution</li>
+            <li>Managed material sourcing, FF&E selection, and procurement, reducing project material costs by up to 12% through strategic supplier negotiations</li>
+            <li>Coordinated with architects, MEP engineers, and contractors to resolve design clashes and ensure construction alignment</li>
+            <li>Supervised site installation teams of 10+ workers, ensuring quality standards and timeline adherence</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Freelance Interior Designer</div>
+            <div class="exp-company">Self-Employed</div>
+            <div class="exp-meta">2021 – Present · Sharjah, UAE</div>
+          </div>
+          <ul>
+            <li>Delivered bespoke residential and commercial interior design solutions for private clients across the UAE</li>
+            <li>Produced concept sketches, mood boards, and 3D walkthroughs to communicate design intent and secure approvals</li>
+            <li>Managed end-to-end project delivery including procurement, contractor coordination, and final installation</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Interior Designer</div>
+            <div class="exp-company">Dar Al Emara / Decoratek</div>
+            <div class="exp-meta">Oct 2019 – Sep 2021 · Khor Fakkan, Sharjah, UAE</div>
+          </div>
+          <ul>
+            <li>Developed space planning concepts, color palettes, and textile presentations for luxury residential and commercial projects</li>
+            <li>Collaborated with lead architects to define architectural requirements and ensure design-build continuity</li>
+            <li>Conducted detailed material and finish reviews for contractor submissions, identifying and resolving discrepancies before procurement</li>
+            <li>Acted as purchasing agent for high-value FF&E, managing vendor relationships and delivery schedules</li>
+            <li>Oversaw on-site installation teams, ensuring design fidelity and resolving field issues in real time</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Interior Designer</div>
+            <div class="exp-company">LE.JARDIN Construction & Development</div>
+            <div class="exp-meta">Dec 2018 – Sep 2019 · Alexandria, Egypt</div>
+          </div>
+          <ul>
+            <li>Produced construction drawings and color boards for mixed-use residential and commercial projects</li>
+            <li>Delivered 2D/3D client presentations that improved proposal-to-project conversion rates</li>
+            <li>Reviewed and approved custom furniture shop drawings and landscape design plans</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Interior Designer</div>
+            <div class="exp-company">MRQ Architects</div>
+            <div class="exp-meta">Jun 2017 – Sep 2019 · Alexandria, Egypt</div>
+          </div>
+          <ul>
+            <li>Executed space planning, AutoCAD detailing, and 3D visualization for architectural interior packages</li>
+            <li>Collaborated with senior architects on material selection and specification writing</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Interior Designer</div>
+            <div class="exp-company">Treasure Trove Interior Design</div>
+            <div class="exp-meta">Dec 2015 – Jun 2017 · Alexandria, Egypt</div>
+          </div>
+          <ul>
+            <li>Designed and planned residential interiors including color boards, furniture layouts, and lighting schemes</li>
+            <li>Managed procurement and served as purchasing agent for materials, fixtures, and finishes</li>
+            <li>Supervised site workers and reviewed contractor material submissions for compliance with design specs</li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="cv-section">
+        <div class="cv-section-title">Education</div>
+        <div class="edu-item">
+          <span class="edu-degree">Bachelor of Fine Arts in Interior Design</span>
+          <span class="edu-meta">2009 – 2014 · Alexandria, Egypt</span>
+        </div>
+        <div style="font-size:0.84rem;color:var(--warm-gray);margin-top:2px;">Faculty of Fine Arts, Alexandria University</div>
+
+      </div>
+      <div class="cv-section">
+        <div class="cv-section-title">Entrepreneurial Project</div>
+        <div class="exp-item" style="border-left:none;padding-left:0;margin-bottom:0;">
+          <div class="exp-header">
+            <div class="exp-title">HK for Furniture</div>
+            <div class="exp-company">Founder & Creative Director</div>
+            <div class="exp-meta">Sep 2018 – Present</div>
+          </div>
+          <ul>
+            <li>Founded and operate a custom furniture design and manufacturing business, overseeing design, production, and client relations.</li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="footer-note">Online Portfolio & LinkedIn available upon request</div>
+    </div>
+  </div>
+  <script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.skill-bar-fill').forEach(b => {
+            const w = b.getAttribute('data-width');
+            if (w) b.style.width = w + '%';
+          });
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.cv-section, .exp-item').forEach(el => obs.observe(el));
+    const sbObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.skill-bar-fill').forEach(b => {
+            const w = b.getAttribute('data-width');
+            if (w) b.style.width = w + '%';
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.sb-section').forEach(el => sbObs.observe(el));
+  </script>
+</body>
+</html>

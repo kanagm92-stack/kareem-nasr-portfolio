@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Scripts (not needed on GitHub)
+curate_portfolio.py
+compress_images.py
+dedupe_images.py
+verify_images.py
+sync_images.py
+
+# Backup / temp
+my_portfolio_project_backup/
+images_web/
+
+# OS
+Thumbs.db
+.DS_Store
