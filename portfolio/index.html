@@ -1,354 +1,484 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kareem Nasr — Senior Interior Designer Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy: #0f172a; --navy-light: #1e293b;
-      --coral: #e94560; --coral-hover: #d6384f;
-      --mint: #14b8a6; --mint-light: #e0f2fe;
-      --slate-50: #f8fafc; --slate-100: #f1f5f9; --slate-200: #e2e8f0;
-      --slate-400: #94a3b8; --slate-600: #475569; --slate-800: #1e293b;
-      --white: #ffffff;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-      --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
-      --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
-      --radius: 12px; --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; background: var(--slate-50); color: var(--slate-800); line-height: 1.7; overflow-x: hidden; }
-    .navbar { position: fixed; top:0; left:0; right:0; z-index:1000; display:flex; justify-content:space-between; align-items:center; padding:18px 48px; background:transparent; transition:var(--transition); }
-    .navbar.scrolled { background:rgba(15,23,42,0.95); backdrop-filter:blur(12px); padding:12px 48px; box-shadow:0 2px 20px rgba(0,0,0,0.15); }
-    .navbar .logo { font-size:1.25rem; font-weight:700; color:var(--white); letter-spacing:-0.3px; }
-    .navbar .logo span { color:var(--coral); }
-    .nav-links { display:flex; gap:28px; align-items:center; }
-    .nav-links a { color:rgba(255,255,255,0.85); text-decoration:none; font-size:0.88rem; font-weight:500; transition:var(--transition); position:relative; }
-    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--coral); transition:var(--transition); }
-    .nav-links a:hover { color:var(--white); }
-    .nav-links a:hover::after { width:100%; }
-    .nav-links .cv-btn { padding:8px 20px; background:var(--coral); color:var(--white)!important; border-radius:30px; font-weight:600; }
-    .nav-links .cv-btn:hover { background:var(--coral-hover); transform:translateY(-1px); }
-    .nav-links .cv-btn::after { display:none!important; }
-    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
-    .hamburger span { display:block; width:24px; height:2px; background:var(--white); border-radius:2px; transition:var(--transition); }
-    .hero { position:relative; height:100vh; overflow:hidden; display:flex; align-items:center; justify-content:center; }
-    .hero-slides { position:absolute; inset:0; }
-    .hero-slide { position:absolute; inset:0; opacity:0; transition:opacity 1.5s ease, transform 8s ease; background-size:cover; background-position:center; transform:scale(1.05); }
-    .hero-slide.active { opacity:1; transform:scale(1); }
-    .hero-overlay { position:absolute; inset:0; background:linear-gradient(135deg,rgba(15,23,42,0.85),rgba(15,23,42,0.5)); z-index:1; }
-    .hero-content { position:relative; z-index:2; text-align:center; max-width:750px; padding:20px; }
-    .hero-content .badge { display:inline-block; padding:6px 18px; background:rgba(233,69,96,0.2); border:1px solid rgba(233,69,96,0.4); border-radius:30px; font-size:0.8rem; color:var(--coral); font-weight:500; letter-spacing:0.5px; margin-bottom:20px; }
-    .hero-content h1 { font-family:'Playfair Display',serif; font-size:4rem; font-weight:600; color:var(--white); margin-bottom:12px; line-height:1.15; }
-    .hero-content h1 .highlight { background:linear-gradient(135deg,var(--coral),#f59e0b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .hero-content .subtitle { font-size:1.15rem; color:rgba(255,255,255,0.7); margin-bottom:8px; }
-    .hero-content .tagline { font-size:0.95rem; color:rgba(255,255,255,0.5); margin-bottom:30px; }
-    .hero-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-    .btn-primary,.btn-secondary { padding:14px 36px; border-radius:30px; font-size:0.95rem; font-weight:600; cursor:pointer; text-decoration:none; transition:var(--transition); }
-    .btn-primary { background:var(--coral); color:var(--white); border:none; }
-    .btn-primary:hover { background:var(--coral-hover); transform:translateY(-2px); box-shadow:0 8px 25px rgba(233,69,96,0.35); }
-    .btn-secondary { background:transparent; color:var(--white); border:2px solid rgba(255,255,255,0.2); }
-    .btn-secondary:hover { border-color:var(--white); background:rgba(255,255,255,0.05); transform:translateY(-2px); }
-    .hero-dots { position:absolute; bottom:80px; left:50%; transform:translateX(-50%); z-index:2; display:flex; gap:10px; }
-    .hero-dots button { width:10px; height:10px; border-radius:50%; border:2px solid rgba(255,255,255,0.4); background:transparent; cursor:pointer; transition:var(--transition); padding:0; }
-    .hero-dots button.active { background:var(--white); border-color:var(--white); transform:scale(1.3); }
-    .scroll-indicator { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:6px; color:rgba(255,255,255,0.4); font-size:0.72rem; letter-spacing:1.5px; text-transform:uppercase; animation:bounce 2s infinite; }
-    .scroll-indicator .line { width:1px; height:30px; background:linear-gradient(to bottom,rgba(255,255,255,0.4),transparent); }
-    @keyframes bounce { 0%,100% { transform:translateX(-50%) translateY(0); } 50% { transform:translateX(-50%) translateY(6px); } }
-    .section { max-width:1200px; margin:0 auto; padding:80px 24px; }
-    .section-title-wrapper { text-align:center; margin-bottom:48px; }
-    .section-title-wrapper .overline { display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--coral); margin-bottom:8px; }
-    .section-title { font-size:2rem; font-weight:700; color:var(--navy); margin-bottom:8px; }
-    .section-subtitle { font-size:0.95rem; color:var(--slate-400); margin-bottom:40px; }
-    .gallery-filters { display:flex; justify-content:center; gap:10px; margin-bottom:32px; flex-wrap:wrap; }
-    .gallery-filters button { padding:8px 22px; background:var(--white); border:1px solid var(--slate-200); border-radius:30px; font-size:0.85rem; font-weight:500; color:var(--slate-600); cursor:pointer; transition:var(--transition); }
-    .gallery-filters button:hover { border-color:var(--coral); color:var(--coral); }
-    .gallery-filters button.active { background:var(--navy); color:var(--white); border-color:var(--navy); }
-    .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; }
-    .gallery-item { position:relative; border-radius:var(--radius); overflow:hidden; background:var(--white); box-shadow:var(--shadow-sm); transition:var(--transition); cursor:pointer; opacity:0; transform:translateY(30px); }
-    .gallery-item.visible { opacity:1; transform:translateY(0); }
-    .gallery-item:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
-    .gallery-item .img-wrap { width:100%; height:240px; overflow:hidden; position:relative; }
-    .gallery-item .img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease; }
-    .gallery-item:hover .img-wrap img { transform:scale(1.08); }
-    .gallery-item .img-wrap .overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(15,23,42,0.8) 0%,transparent 60%); opacity:0; transition:var(--transition); display:flex; align-items:flex-end; padding:20px; }
-    .gallery-item:hover .img-wrap .overlay { opacity:1; }
-    .gallery-item .img-wrap .overlay .tag { padding:4px 14px; background:var(--coral); border-radius:20px; font-size:0.72rem; font-weight:600; color:var(--white); text-transform:uppercase; letter-spacing:0.5px; }
-    .gallery-item .info { padding:16px 18px; }
-    .gallery-item .info h3 { font-size:1rem; font-weight:600; color:var(--navy); margin-bottom:3px; }
-    .gallery-item .info p { font-size:0.82rem; color:var(--slate-400); }
-    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
-    .about-left .about-img { width:100%; max-width:450px; aspect-ratio:1; border-radius:var(--radius); object-fit:cover; box-shadow:var(--shadow-lg); display:block; margin:0 auto; }
-    .about-right h2 { font-size:1.8rem; font-weight:700; color:var(--navy); margin-bottom:16px; }
-    .about-right p { font-size:0.95rem; color:var(--slate-600); margin-bottom:14px; line-height:1.8; }
-    .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
-    .stat-item { text-align:center; padding:16px; background:var(--slate-50); border-radius:var(--radius); border:1px solid var(--slate-200); }
-    .stat-item .stat-number { font-size:1.8rem; font-weight:800; color:var(--coral); font-family:'Playfair Display',serif; }
-    .stat-item .stat-label { font-size:0.78rem; color:var(--slate-400); text-transform:uppercase; letter-spacing:0.5px; margin-top:2px; }
-    .about-skills { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
-    .about-skills .skill-tag { padding:6px 16px; background:var(--white); border:1px solid var(--slate-200); border-radius:20px; font-size:0.8rem; font-weight:500; color:var(--slate-600); transition:var(--transition); }
-    .about-skills .skill-tag:hover { border-color:var(--coral); color:var(--coral); background:rgba(233,69,96,0.05); }
-    .contact-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:24px; }
-    .contact-card { display:flex; align-items:center; gap:14px; padding:20px 28px; background:var(--white); border-radius:var(--radius); border:1px solid var(--slate-200); transition:var(--transition); text-decoration:none; color:var(--slate-800); min-width:220px; }
-    .contact-card:hover { border-color:var(--coral); box-shadow:var(--shadow-md); transform:translateY(-3px); }
-    .contact-card .icon { width:44px; height:44px; border-radius:50%; background:var(--mint-light); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
-    .contact-card .info-label { font-size:0.78rem; color:var(--slate-400); text-transform:uppercase; letter-spacing:0.5px; }
-    .contact-card .info-value { font-size:0.92rem; font-weight:600; color:var(--navy); }
-    .footer { background:var(--navy); color:rgba(255,255,255,0.6); text-align:center; padding:32px 24px; font-size:0.85rem; }
-    .footer .footer-links { display:flex; justify-content:center; gap:24px; margin-bottom:12px; flex-wrap:wrap; }
-    .footer .footer-links a { color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.82rem; transition:var(--transition); }
-    .footer .footer-links a:hover { color:var(--white); }
-    .lightbox { display:none; position:fixed; z-index:2000; inset:0; background:rgba(0,0,0,0.92); backdrop-filter:blur(6px); align-items:center; justify-content:center; }
-    .lightbox.open { display:flex; }
-    .lightbox-inner { position:relative; max-width:90vw; max-height:90vh; }
-    .lightbox-inner img { max-width:100%; max-height:85vh; border-radius:8px; box-shadow:0 8px 40px rgba(0,0,0,0.5); animation:scaleIn 0.3s ease; }
-    @keyframes scaleIn { 0% { transform:scale(0.9); opacity:0; } 100% { transform:scale(1); opacity:1; } }
-    .lightbox-close { position:absolute; top:-40px; right:0; color:#fff; font-size:2rem; cursor:pointer; background:none; border:none; transition:var(--transition); }
-    .lightbox-close:hover { color:var(--coral); }
-    .lightbox-nav { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.1); color:#fff; border:none; width:50px; height:50px; border-radius:50%; font-size:1.5rem; cursor:pointer; transition:var(--transition); display:flex; align-items:center; justify-content:center; }
-    .lightbox-nav:hover { background:rgba(255,255,255,0.2); }
-    .lightbox-nav.prev { left:-60px; } .lightbox-nav.next { right:-60px; }
-    .lightbox-counter { position:absolute; bottom:-35px; left:50%; transform:translateX(-50%); color:rgba(255,255,255,0.6); font-size:0.85rem; white-space:nowrap; }
-    .reveal { opacity:0; transform:translateY(40px); transition:opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity:1; transform:translateY(0); }
-    @media (max-width:768px) { .hero-content h1 { font-size:2.6rem; } .navbar { padding:14px 20px; } .nav-links { display:none; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:rgba(15,23,42,0.98); backdrop-filter:blur(12px); padding:20px; gap:16px; } .nav-links.open { display:flex; } .hamburger { display:flex; } .about-grid { grid-template-columns:1fr; gap:32px; } .stats-row { grid-template-columns:repeat(3,1fr); } .section { padding:48px 20px; } .gallery-grid { grid-template-columns:1fr; } .contact-grid { flex-direction:column; align-items:center; } .lightbox-nav.prev { left:10px; } .lightbox-nav.next { right:10px; } }
-    @media (max-width:480px) { .hero-content h1 { font-size:2rem; } .stats-row { gap:8px; } .stat-item { padding:10px; } .stat-item .stat-number { font-size:1.4rem; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js');</script>
+<title>Kareem Nasr — Senior Interior Designer</title>
+<meta name="description" content="Kareem Nasr, Senior Interior Designer. 12 years of luxury residential, F&B and hospitality design, 7 in the UAE. Spaces in motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--char:#171512;--char2:#211d18;--copper:#B07D4F;--copper2:#c99a6b;--ivory:#F2EDE3;--ivory2:#eae2d2;--ivory-dim:#cfc7b6;--ink-dim:#5c554a;--line:rgba(242,237,227,.16);--line-d:rgba(23,21,18,.18);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--char);color:var(--ivory);font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:Marcellus,serif;font-weight:400;letter-spacing:.02em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.eyebrow{color:var(--copper2);letter-spacing:.38em;text-transform:uppercase;font-size:12px;font-weight:500}
+.light .eyebrow{color:var(--copper)}
+.sig{font-family:"Aref Ruqaa",serif;color:var(--copper2)}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;transition:background .45s ease,border-color .45s ease;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(23,21,18,.92);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:20px;min-height:76px}
+.brand{display:flex;align-items:center;gap:13px;margin-right:auto}
+.brand b{font-family:Marcellus,serif;font-weight:400;font-size:19px;letter-spacing:.16em;text-transform:uppercase;display:block;line-height:1.15}
+.brand small{color:var(--copper2);letter-spacing:.32em;text-transform:uppercase;font-size:10px}
+nav.links{display:flex;gap:34px;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+nav.links a{padding:12px 2px;color:var(--ivory-dim);position:relative}
+nav.links a::after{content:"";position:absolute;left:0;bottom:6px;height:1px;width:0;background:var(--copper2);transition:width .35s ease}
+nav.links a:hover{color:var(--ivory)}nav.links a:hover::after{width:100%}
+.cta{border:1px solid var(--copper);color:var(--copper2);padding:11px 22px;letter-spacing:.18em;text-transform:uppercase;font-size:13px;transition:.3s}
+.cta:hover{background:var(--copper);color:var(--char)}
+.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--ivory);width:48px;height:48px;cursor:pointer;font-size:20px;line-height:1}
+.mobile-menu{display:none}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;animation:kenburns 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.18) translateY(-2.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,rgba(23,21,18,.34),rgba(23,21,18,.62) 78%),linear-gradient(180deg,rgba(23,21,18,.72),rgba(23,21,18,.42) 42%,rgba(23,21,18,.88) 94%)}
+.hero .inner{position:relative;z-index:2;width:100%;max-width:980px;padding:140px 24px 130px}
+.hero .emblem{margin:0 auto 26px;width:92px;height:92px}
+.emblem .arc{stroke-dasharray:180;stroke-dashoffset:180;animation:draw 2.4s ease forwards}
+.emblem .arc.a2{animation-delay:.35s}.emblem .arc.a3{animation-delay:.7s}
+.emblem .kpath{stroke-dasharray:90;stroke-dashoffset:90;animation:draw 1.6s ease 1s forwards}
+.emblem .dot{opacity:0;animation:fadein 1s ease 2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+.hero .eyebrow{animation:rise 1.1s ease .2s both}
+.hero h1{font-size:clamp(58px,10.5vw,132px);line-height:1.04;margin-top:16px;animation:rise 1.2s ease .4s both;text-shadow:0 4px 40px rgba(0,0,0,.45)}
+.hero h1 em{font-style:normal;color:var(--copper2)}
+.hero .tag{font-family:Marcellus,serif;font-size:clamp(21px,3.2vw,32px);letter-spacing:.14em;text-transform:uppercase;margin-top:18px;animation:rise 1.2s ease .65s both}
+.hero .rule{width:72px;height:1px;background:var(--copper);margin:26px auto 0;animation:rise 1.2s ease .8s both}
+.hero p.lead{max-width:640px;margin:24px auto 0;color:var(--ivory-dim);font-size:17px;animation:rise 1.2s ease .9s both}
+.hero .sig{font-size:42px;line-height:1.5;margin-top:16px;animation:rise 1.2s ease 1.05s both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.btnrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:34px;animation:rise 1.2s ease 1.2s both}
+.btn{display:inline-block;background:var(--copper);color:var(--char);padding:15px 34px;letter-spacing:.18em;text-transform:uppercase;font-size:13px;font-weight:500;transition:.3s;border:1px solid var(--copper)}
+.btn.ghost{background:transparent;color:var(--ivory);border-color:rgba(242,237,227,.5)}
+.btn:hover{background:var(--copper2);border-color:var(--copper2);color:var(--char);transform:translateY(-2px)}
+.scroll-cue{position:absolute;z-index:2;bottom:26px;left:50%;transform:translateX(-50%);color:var(--ivory-dim);letter-spacing:.34em;text-transform:uppercase;font-size:10px;text-align:center}
+.scroll-cue::after{content:"";display:block;width:1px;height:44px;background:linear-gradient(var(--copper2),transparent);margin:10px auto 0;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.55);transform-origin:top;opacity:.5}50%{transform:scaleY(1);opacity:1}}
+/* stats */
+.stats{border-block:1px solid var(--line);background:var(--char2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:44px}
+.stat{text-align:center}.stat b{font-family:Marcellus,serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);color:var(--copper2);display:block;line-height:1.1}
+.stat span{letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:var(--ivory-dim)}
+section{padding:110px 0}
+.light{background:var(--ivory);color:var(--char)}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.sec-head.center{flex-direction:column;align-items:center;text-align:center}
+.sec-head h2{font-size:clamp(38px,5.4vw,62px);line-height:1.1;margin-top:12px}
+.sec-head p{max-width:470px;color:var(--ivory-dim)}
+.light .sec-head p{color:var(--ink-dim)}
+/* about / welcome */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.frame{position:relative;padding:18px;border:1px solid var(--copper)}
+.frame img{width:100%;height:580px;object-fit:cover}
+.about h2{font-size:clamp(36px,4.8vw,56px);line-height:1.14;margin:12px 0 24px}
+.about p{color:var(--ink-dim);margin-bottom:18px;font-size:17px}
+.about p strong{color:var(--char);font-weight:500}
+.about .sig{font-size:34px;color:var(--copper);margin-top:8px}
+/* wide band */
+.wide-band{padding:0 0 110px;background:var(--ivory)}
+.wide-frame{position:relative;padding:18px;border:1px solid var(--copper);overflow:hidden}
+.wide-frame .ph{position:relative;height:520px;overflow:hidden}
+.wide-frame img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.wide-frame .quote{position:absolute;inset:auto 0 0;z-index:2;padding:70px 40px 34px;background:linear-gradient(transparent,rgba(23,21,18,.85));color:var(--ivory);text-align:center}
+.wide-frame .quote .serif{font-size:clamp(24px,3.6vw,40px)}
+.wide-frame .quote small{letter-spacing:.32em;text-transform:uppercase;color:var(--copper2);font-size:11px}
+/* collections */
+.collections{padding-top:0}
+.coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.coll-card{background:transparent;border:0;padding:0;text-align:left;cursor:pointer;font-family:Jost,sans-serif;color:var(--char);transition:transform .45s ease}
+.coll-card:hover{transform:translateY(-8px)}
+.coll-card .ph{overflow:hidden}
+.coll-card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s ease}
+.coll-card:hover img{transform:scale(1.07)}
+.coll-card .body{border:1px solid var(--line-d);border-top:0;padding:24px 26px 28px;background:var(--ivory)}
+.coll-card .meta{letter-spacing:.26em;text-transform:uppercase;font-size:11px;color:var(--copper);font-weight:500}
+.coll-card h3{font-size:29px;margin:8px 0 6px}
+.coll-card .go{color:var(--ink-dim);font-size:15px}
+.coll-card .go i{font-style:normal;color:var(--copper);transition:margin .3s}
+.coll-card:hover .go i{margin-left:6px}
+/* gallery */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ivory-dim);font-family:Jost,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:12px 19px;min-height:46px;cursor:pointer;transition:.3s}
+.chip:hover{border-color:var(--copper);color:var(--ivory)}
+.chip.on{background:var(--copper);border-color:var(--copper);color:var(--char);font-weight:500}
+.chip .n{opacity:.75;font-size:12px;margin-left:6px}
+.stylebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:34px;color:var(--ivory-dim);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.stylebar .chip{padding:9px 16px;min-height:40px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;overflow:hidden;background:var(--char2);cursor:pointer;border:1px solid var(--line);padding:0;text-align:left;width:100%;animation:cardin .7s ease both;transition:border-color .35s,transform .45s ease}
+.card:hover{border-color:var(--copper);transform:translateY(-5px)}
+@keyframes cardin{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s ease}
+.card:hover img{transform:scale(1.08)}
+.card .cap{position:absolute;inset:auto 0 0;padding:38px 15px 13px;background:linear-gradient(transparent,rgba(23,21,18,.9));color:var(--ivory);font-size:12px;letter-spacing:.2em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.card .cap i{font-style:normal;color:var(--copper2)}
+.more{display:block;margin:44px auto 0;background:transparent;border:1px solid var(--copper);color:var(--copper2);font-family:Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;padding:16px 40px;min-height:52px;cursor:pointer;transition:.3s}
+.more:hover{background:var(--copper);color:var(--char)}
+.count{text-align:center;color:var(--ivory-dim);margin-top:18px;font-size:14px;letter-spacing:.1em}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.skill{border:1px solid var(--line-d);padding:38px 32px;background:var(--ivory);transition:transform .45s ease,border-color .35s}
+.skill:hover{transform:translateY(-6px);border-color:var(--copper)}
+.skill h3{font-size:24px;margin:10px 0 10px}
+.skill p{color:var(--ink-dim)}
+.skill .num{color:var(--copper);font-family:Marcellus,serif;font-size:15px;letter-spacing:.24em}
+/* experience */
+.exp{display:grid;grid-template-columns:1.2fr .8fr;gap:64px}
+.row{display:flex;gap:26px;padding:28px 0;border-bottom:1px solid var(--line)}
+.row:first-child{padding-top:6px}
+.row .yr{color:var(--copper2);font-family:Marcellus,serif;min-width:128px}
+.row h3{font-size:22px}.row p{color:var(--ivory-dim)}
+.hk{border:1px solid var(--copper);padding:42px;align-self:start}
+.hk h3{font-size:32px;margin:12px 0}
+.hk p{color:var(--ivory-dim)}
+.hk .sig{font-size:32px;margin-top:22px}
+/* contact / footer */
+.contact{text-align:center;padding:120px 0;border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(42px,7vw,80px);line-height:1.1;margin:16px 0}
+.contact p{color:var(--ivory-dim);max-width:580px;margin:0 auto 12px}
+.contact .sig{font-size:46px;margin:10px 0 34px}
+.cgrid{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cgrid .btn{animation:none}
+footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;color:var(--ivory-dim);font-size:14px;align-items:center}
+.foot .sig{font-size:36px;line-height:1.3}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(14,12,10,.96);display:none;flex-direction:column;opacity:0;transition:opacity .35s ease}
+.lb.open{display:flex;opacity:1}
+.lb .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:76px 16px 10px;min-height:0}
+.lb img{max-width:min(1240px,100%);max-height:100%;object-fit:contain;border:1px solid var(--line);animation:lbin .45s ease both}
+@keyframes lbin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.lb .bar{display:flex;align-items:center;justify-content:center;gap:16px;padding:16px 16px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--ivory-dim);letter-spacing:.16em;text-transform:uppercase;font-size:13px;text-align:center;flex-wrap:wrap}
+.lb button{background:transparent;border:1px solid var(--line);color:var(--ivory);width:50px;height:50px;font-size:21px;cursor:pointer;flex:none;transition:.3s}
+.lb button:hover{border-color:var(--copper);color:var(--copper2)}
+.lb .x{position:absolute;top:14px;right:14px;z-index:2}
+/* scroll reveals — hidden state only when JS is running, so content can never be stuck invisible */
+html.js .rv{opacity:0;transform:translateY(34px);transition:opacity .95s ease,transform .95s cubic-bezier(.22,.61,.36,1)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .rv-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.25s cubic-bezier(.22,.61,.36,1)}
+html.js .rv-img.in{clip-path:inset(0 0 0 0)}
+/* tablet */
+@media(max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}.coll-grid{grid-template-columns:repeat(2,1fr)}.skills{grid-template-columns:repeat(2,1fr)}}
+/* ===== MOBILE LAYOUT =====
+   Second condition catches phones in viewers/browsers that ignore the
+   viewport meta or force a desktop-width layout: device-width still
+   reports the real phone width there. */
+@media(max-width:820px),(max-device-width:600px) and (pointer:coarse){
+ .wrap{padding:0 20px}
+ nav.links,.nav .cta{display:none}
+ .menu-btn{display:block}
+ .nav{min-height:66px}
+ .brand b{font-size:16px}.brand svg{width:38px;height:38px}
+ .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(23,21,18,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:8px 20px 22px}
+ header.menu-open{background:rgba(23,21,18,.97)}
+ header.menu-open .mobile-menu{display:block;animation:menuin .35s ease both}
+ @keyframes menuin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+ .mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:17px 2px;border-bottom:1px solid var(--line);letter-spacing:.22em;text-transform:uppercase;font-size:14px;min-height:56px}
+ .mobile-menu a:last-child{border-bottom:0;color:var(--copper2)}
+ .hero .inner{padding:118px 20px 96px}
+ .hero .emblem{width:70px;height:70px;margin-bottom:18px}
+ .hero h1{font-size:clamp(50px,15vw,72px)}
+ .hero p.lead{font-size:16px}
+ .hero .sig{font-size:36px}
+ .btnrow{flex-direction:column;align-items:stretch;max-width:340px;margin-left:auto;margin-right:auto}
+ .btn{text-align:center;padding:16px 24px}
+ section{padding:56px 0}
+ .stats .wrap{grid-template-columns:repeat(2,1fr);gap:30px 14px;padding-block:36px}
+ .about{grid-template-columns:1fr;gap:30px}
+ .frame{padding:12px}.frame img{height:340px}
+ .wide-band{padding-bottom:56px}
+ .wide-frame{padding:12px}.wide-frame .ph{height:340px}
+ .wide-frame .quote{padding:56px 18px 24px}
+ .coll-grid{grid-template-columns:1fr;gap:22px}
+ .coll-card h3{font-size:26px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .card .cap{font-size:10px;padding:30px 10px 10px;letter-spacing:.14em}
+ .filters{gap:8px}.chip{padding:11px 14px;font-size:12px;min-height:44px}
+ .skills{grid-template-columns:1fr;gap:16px}
+ .exp{grid-template-columns:1fr;gap:44px}
+ .row{flex-direction:column;gap:6px;padding:22px 0}
+ .hk{padding:32px 26px}
+ .contact{padding:64px 0}
+ .cgrid{flex-direction:column;align-items:stretch;max-width:360px;margin:0 auto}
+ .foot{flex-direction:column;text-align:center;justify-content:center}
+ .sec-head{margin-bottom:36px}
+}
+@media(max-height:880px){.scroll-cue{display:none}}
+@media(max-width:380px),(max-device-width:380px) and (pointer:coarse){.grid{grid-template-columns:1fr}.card img{aspect-ratio:16/11}}
+@media print{html.js .rv,html.js .rv-img{opacity:1!important;transform:none!important;clip-path:none!important}header,.scroll-cue,.lb{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ html.js .rv,html.js .rv-img{opacity:1;transform:none;clip-path:none}
+ .hero .bg{animation:none}
+}
+</style>
 </head>
 <body>
-  <nav class="navbar" id="navbar">
-    <div class="logo">Kareem <span>Nasr</span></div>
-    <div class="nav-links" id="navLinks">
-      <a href="#gallery">Portfolio</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="../cv/template.html" class="cv-btn">View CV</a>
-    </div>
-    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </nav>
+<header id="siteHeader"><div class="wrap nav">
+<a class="brand" href="#top" aria-label="Kareem Nasr — home"><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F2EDE3" stroke-width="2.4"><path d="M32 4a28 28 0 1 1-19.8 8.2"/><path d="M32 12a20 20 0 1 0 14.1 5.9" stroke="#B07D4F"/><path d="M32 20a12 12 0 1 1-8.5 3.5"/></g><path d="M27 22v20M27 32l10-10M28.5 33.5L38 42" stroke="#F2EDE3" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="52" cy="12" r="3" fill="#B07D4F"/></svg><span><b>Kareem Nasr</b><small>Spaces in motion</small></span></a>
+<nav class="links"><a href="#about">About</a><a href="#collections">Collections</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a></nav>
+<a class="cta" href="#contact">Contact</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+</div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+<a href="#about">About <span>→</span></a><a href="#collections">Collections <span>→</span></a><a href="#work">Work <span>→</span></a><a href="#skills">Skills <span>→</span></a><a href="#experience">Experience <span>→</span></a><a href="#contact">Contact <span>→</span></a>
+</nav></header>
 
-  <section class="hero">
-    <div class="hero-slides" id="heroSlides"></div>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <div class="badge">✦ Senior Interior Designer</div>
-      <h1>Designing Spaces<br>That <span class="highlight">Inspire</span></h1>
-      <p class="subtitle">Kareem Nasr — Residential · F&B · Hospitality</p>
-      <p class="tagline">12+ years shaping exceptional interiors across Egypt and the UAE</p>
-      <div class="hero-actions">
-        <a href="#gallery" class="btn-primary">View Portfolio</a>
-        <a href="../cv/template.html" class="btn-secondary">Download CV</a>
-      </div>
-    </div>
-    <div class="hero-dots" id="heroDots"></div>
-    <div class="scroll-indicator"><span>Scroll</span><div class="line"></div></div>
-  </section>
+<main id="top">
+<div class="hero">
+<img class="bg" fetchpriority="high" src="https://kanagm92-stack.github.io/kareem-nasr-portfolio/portfolio/images/classic-majlis-1122111-view10-topaz-denoise-upscale-2x-copy.jpg" alt="Grand classic majlis designed by Kareem Nasr">
+<div class="inner" id="heroInner">
+<svg class="emblem" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F2EDE3" stroke-width="2"><path class="arc a1" d="M32 4a28 28 0 1 1-19.8 8.2"/><path class="arc a2" d="M32 12a20 20 0 1 0 14.1 5.9" stroke="#B07D4F"/><path class="arc a3" d="M32 20a12 12 0 1 1-8.5 3.5"/></g><path class="kpath" d="M27 22v20M27 32l10-10M28.5 33.5L38 42" stroke="#F2EDE3" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle class="dot" cx="52" cy="12" r="3" fill="#B07D4F"/></svg>
+<p class="eyebrow">Welcome to the world of</p>
+<h1>Kareem <em>Nasr</em></h1>
+<p class="tag">Spaces in motion</p>
+<div class="rule"></div>
+<p class="lead">Senior Interior Designer — luxury residential, F&amp;B and hospitality interiors across the UAE. Classic and modern villas, majlis, halls, bedrooms and kitchens, from first concept to final fit-out.</p>
+<p class="sig" lang="ar">كريم نصر</p>
+<div class="btnrow"><a class="btn" href="#collections">View Collections</a><a class="btn ghost" href="#contact">Start a Conversation</a></div>
+</div>
+<div class="scroll-cue" aria-hidden="true">Scroll</div>
+</div>
+<div class="stats"><div class="wrap">
+<div class="stat"><b>12</b><span>Years of design</span></div>
+<div class="stat"><b>7</b><span>Years in the UAE</span></div>
+<div class="stat"><b>150+</b><span>Projects delivered</span></div>
+<div class="stat"><b>200+</b><span>Renders produced</span></div>
+</div></div>
 
-  <section class="section" id="gallery">
-    <div class="section-title-wrapper reveal">
-      <div class="overline">Portfolio</div>
-      <h2 class="section-title">Featured Projects</h2>
-      <p class="section-subtitle">Browse my collection of 219+ interior design renders — classic, modern, exterior, and landscape</p>
-    </div>
-    <div class="gallery-filters reveal">
-      <button class="active" data-filter="all">All</button>
-      <button data-filter="classic">Classic</button>
-      <button data-filter="modern">Modern</button>
-      <button data-filter="exterior">Exterior</button>
-      <button data-filter="landscape">Landscape</button>
-      <button data-filter="moodboard">Mood Boards</button>
-    </div>
-    <div class="gallery-grid" id="galleryGrid"></div>
-  </section>
+<section class="light" id="about"><div class="wrap about">
+<div class="frame rv-img"><img loading="lazy" src="https://kanagm92-stack.github.io/kareem-nasr-portfolio/portfolio/images/classic-majlis-1122111-view01-topaz-denoise-copy.jpg" alt="Classic majlis with fireplace and ornate panelling designed by Kareem Nasr"></div>
+<div>
+<p class="eyebrow">About</p>
+<h2 style="font-size:clamp(34px,5vw,52px);text-transform:uppercase;line-height:1.12;margin:10px 0 22px">Design that moves<br>with the people in it</h2>
+<p>I'm <strong>Kareem Nasr</strong>, a Senior Interior Designer with <strong>12 years of experience — 7 of them in the UAE</strong> — across luxury residential, commercial, F&amp;B and hospitality projects in the Emirates and Egypt.</p>
+<p>From concept and space planning through FF&amp;E, bespoke joinery and site fit-out supervision, I carry a space from the first sketch to the day the client walks in. My portfolio holds <strong>150+ projects and 200+ photorealistic renders</strong>, classic and modern side by side.</p>
+<p>I also founded <strong>HK for Furniture</strong>, a bespoke furniture brand — so the pieces inside my spaces are designed with the same care as the rooms around them.</p>
+<p>Based in Khorfakkan, working across the UAE and open to Dubai.</p><p class="sig" lang="ar">كريم نصر</p>
+</div></div></section>
 
-  <section class="section" id="about">
-    <div class="about-grid">
-      <div class="about-left reveal">
-        <img src="images/classic-hall-1-view13-copy.jpg" alt="Kareem Nasr - Featured Design" class="about-img">
-      </div>
-      <div class="about-right reveal">
-        <div class="overline" style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--coral);margin-bottom:8px;display:inline-block;">About</div>
-        <h2>Senior Interior Designer<br>with a Passion for Detail</h2>
-        <p>With over 8 years of experience in the interior design industry, I specialize in transforming residential, F&B, and hospitality spaces into functional works of art. I manage every phase of the project — from conceptual sketches and 3D visualization through to material procurement, contractor coordination, and on-site delivery.</p>
-        <p>Based in the UAE, I bring a blend of creative vision, technical precision, and commercial awareness to every project.</p>
-        <div class="stats-row">
-          <div class="stat-item"><div class="stat-number">12+</div><div class="stat-label">Years Exp.</div></div>
-          <div class="stat-item"><div class="stat-number">150+</div><div class="stat-label">Projects</div></div>
-          <div class="stat-item"><div class="stat-number">219</div><div class="stat-label">Portfolio Images</div></div>
-        </div>
-        <div class="about-skills">
-          <span class="skill-tag">AutoCAD</span>
-          <span class="skill-tag">3DS Max</span>
-          <span class="skill-tag">VRay</span>
-          <span class="skill-tag">Corona</span>
-          <span class="skill-tag">Photoshop</span>
-          <span class="skill-tag">Space Planning</span>
-          <span class="skill-tag">FF&E Sourcing</span>
-          <span class="skill-tag">Project Management</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="contact">
-    <div class="section-title-wrapper reveal">
-      <div class="overline">Contact</div>
-      <h2 class="section-title">Let's Work Together</h2>
-      <p class="section-subtitle">Have a project in mind? I'd love to hear about it.</p>
-    </div>
-    <div class="contact-grid reveal">
-      <a href="mailto:Kareem92nasr@yahoo.com" class="contact-card">
-        <div class="icon">✉</div>
-        <div><div class="info-label">Email</div><div class="info-value">Kareem92nasr@yahoo.com</div></div>
-      </a>
-      <a href="tel:+971503677842" class="contact-card">
-        <div class="icon">📞</div>
-        <div><div class="info-label">Phone</div><div class="info-value">+971 50 367 7842</div></div>
-      </a>
-      <div class="contact-card">
-        <div class="icon">📍</div>
-        <div><div class="info-label">Location</div><div class="info-value">Fujairah / Dubai, UAE</div></div>
-      </div>
-    </div>
-  </section>
+<div class="wide-band"><div class="wrap"><div class="wide-frame rv-img"><div class="ph">
+<img id="wideImg" loading="lazy" src="https://kanagm92-stack.github.io/kareem-nasr-portfolio/portfolio/images/landscape-taleb-exterior-view02-copy.jpg" alt="Villa exterior and landscape designed by Kareem Nasr">
+<div class="quote"><small>Exterior &amp; Landscape</small><p class="serif">A space begins long before the front door.</p></div>
+</div></div></div></div>
+<section class="light collections" id="collections"><div class="wrap">
+<div class="sec-head center"><div><p class="eyebrow">The Collections</p><h2>Rooms, composed<br>like suites</h2></div>
+<p>Choose a collection to explore it in the gallery below — every image from the portfolio, classic and modern.</p></div>
+<div class="coll-grid">
+<button type="button" class="coll-card" data-cat="majlis"><span class="ph"><img loading="lazy" src="https://kanagm92-stack.github.io/kareem-nasr-portfolio/portfolio/images/classic-majlis-1122111-view12-topaz-upscale-2x-copy.jpg" alt="Majlis designed by Kareem Nasr"></span><span class="body" style="display:block"><span class="meta" data-count="majlis">Collection</span><h3>Majlis</h3><span class="go">View the majlis collection <i>→</i></span></span></button><button type="button" class="coll-card" data-cat="halls"><span class="ph"><img loading="lazy" src="https://kanagm92-stack.github.io/kareem-nasr-portfolio/portfolio/images/classic-hall-1-view02-copy.jpg" alt="Halls designed by Kareem Nasr"></span><span class="body" style="display:block"><span class="meta" data-count="halls">Collection</span><h3>Halls</h3><span class="go">View the halls collection <i>→</i></span></span></button><button type="button" class="coll-card" data-cat="bedrooms"><span class="ph"><img loading="lazy" src="https://kanagm92-stack.github.io/kareem-nasr-portfolio/portfolio/images/modern-bedroom-1-view01-copy.jpg" alt="Bedrooms designed by Kareem Nasr"></span><span class="body" style="display:block"><span class="meta" data-count="bedrooms">Collection</span><h3>Bedrooms</h3><span class="go">View the bedrooms collection <i>→</i></span></span></button><button type="button" class="coll-card" data-cat="kitchens"><span class="ph"><img loading="lazy" src="https://kanagm92-stack.github.io/kareem-nasr-portfolio/portfolio/images/modern-kitchen-1-view01-copy.jpg" alt="Kitchens designed by Kareem Nasr"></span><span class="body" style="display:block"><span class="meta" data-count="kitchens">Collection</span><h3>Kitchens</h3><span class="go">View the kitchens collection <i>→</i></span></span></button><button type="button" class="coll-card" data-cat="bathrooms"><span class="ph"><img loading="lazy" src="https://kanagm92-stack.github.io/kareem-nasr-portfolio/portfolio/images/modern-bathrooms-1-view02-copy.jpg" alt="Bathrooms designed by Kareem Nasr"></span><span class="body" style="display:block"><span class="meta" data-count="bathrooms">Collection</span><h3>Bathrooms</h3><span class="go">View the bathrooms collection <i>→</i></span></span></button><button type="button" class="coll-card" data-cat="exterior"><span class="ph"><img loading="lazy" src="https://kanagm92-stack.github.io/kareem-nasr-portfolio/portfolio/images/landscape-1-view01-copy.jpg" alt="Exterior &amp; Landscape designed by Kareem Nasr"></span><span class="body" style="display:block"><span class="meta" data-count="exterior">Collection</span><h3>Exterior &amp; Landscape</h3><span class="go">View exterior &amp; landscape <i>→</i></span></span></button>
+</div></div></section>
+<section id="work" style="padding-top:20px"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Portfolio</p><h2>The Work</h2></div>
+<p>Every project image, grouped by space. Filter by room, then by classic or modern — tap any image to view it full screen.</p></div>
+<div class="filters" id="filters" role="group" aria-label="Filter by space"></div>
+<div class="stylebar"><span>Style:</span><span id="styles"></span></div>
+<div class="grid" id="grid"></div>
+<noscript><p style="text-align:center;color:var(--ivory-dim);padding:30px 0">The full gallery of 228 images needs JavaScript enabled. You can also browse the complete portfolio at <a href="https://kanagm92-stack.github.io/kareem-nasr-portfolio/portfolio/" style="color:var(--copper2);text-decoration:underline">kanagm92-stack.github.io/kareem-nasr-portfolio</a>.</p></noscript>
+<button class="more" id="more" type="button">Load more</button>
+<p class="count" id="count"></p>
+</div></section>
 
-  <footer class="footer">
-    <div class="footer-links">
-      <a href="#gallery">Portfolio</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="../cv/template.html">CV</a>
-    </div>
-    &copy; 2026 Kareem Nasr. All rights reserved.
-  </footer>
+<section class="light" id="skills"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Capabilities</p><h2>Skills &amp; Software</h2></div>
+<p>The full journey of a space — drawn, visualised, specified and supervised on site.</p></div>
+<div class="skills">
+<div class="skill"><span class="num">01</span><h3>Concept &amp; Space Planning</h3><p>Layouts, zoning and design direction for villas, majlis, F&amp;B and hospitality spaces.</p></div>
+<div class="skill"><span class="num">02</span><h3>3D Visualisation</h3><p>3ds Max with V-Ray and Corona — 200+ photorealistic renders that sell the design before it is built.</p></div>
+<div class="skill"><span class="num">03</span><h3>Technical Drawing</h3><p>AutoCAD plans, elevations, joinery details and fit-out drawing packages.</p></div>
+<div class="skill"><span class="num">04</span><h3>FF&amp;E &amp; Materials</h3><p>Furniture, finishes, lighting and material palettes, specified and sourced end to end.</p></div>
+<div class="skill"><span class="num">05</span><h3>Bespoke Furniture</h3><p>Custom pieces designed and made through HK for Furniture, my own brand.</p></div>
+<div class="skill"><span class="num">06</span><h3>Site Supervision</h3><p>Fit-out supervision on site, protecting the design intent through to handover. Photoshop for presentation and post-production.</p></div>
+</div></div></section>
 
-  <div class="lightbox" id="lightbox">
-    <div class="lightbox-inner">
-      <button class="lightbox-close" id="lbClose">&times;</button>
-      <button class="lightbox-nav prev" id="lbPrev">‹</button>
-      <img id="lbImage" src="" alt="Project image">
-      <button class="lightbox-nav next" id="lbNext">›</button>
-      <div class="lightbox-counter" id="lbCounter"></div>
-    </div>
-  </div>
+<section id="experience"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Journey</p><h2>Experience</h2></div></div>
+<div class="exp"><div>
+<div class="row"><span class="yr">UAE · 7 years</span><div><h3>Senior Interior Designer</h3><p>Luxury residential villas, majlis, F&amp;B and hospitality interiors across the Emirates — concept, visualisation, FF&amp;E and fit-out supervision.</p></div></div>
+<div class="row"><span class="yr">Egypt · 5 years</span><div><h3>Interior Designer</h3><p>Residential and commercial design, building the classic and modern vocabulary that still runs through the work today.</p></div></div>
+<div class="row"><span class="yr">Education</span><div><h3>B.F.A. Interior Design</h3><p>Alexandria University.</p></div></div>
+</div>
+<aside class="hk">
+<p class="eyebrow">Founder</p><h3>HK for Furniture</h3>
+<p>A bespoke furniture brand born from the projects themselves — pieces designed for a specific room, a specific family, a specific way of living. When the right piece doesn't exist, we make it.</p>
+<p class="sig" lang="ar">كريم نصر</p>
+</aside></div>
+</div></section>
 
-  <script>
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('navLinks');
-    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('open')));
-    const revealEls = document.querySelectorAll('.reveal');
-    const revealObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.15 });
-    revealEls.forEach(el => revealObs.observe(el));
+<section class="contact" id="contact" style="border-top:1px solid var(--line)"><div class="wrap">
+<p class="eyebrow">Contact</p>
+<h2>Let's design<br>your space</h2>
+<p>Khorfakkan / Dubai, UAE. For projects, collaborations and senior design roles — reach me directly.</p>
+<p class="sig" lang="ar">كريم نصر</p>
+<div class="cgrid">
+<a class="btn" href="https://wa.me/971503677842" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn ghost" href="tel:+971503677842">+971 50 367 7842</a>
+<a class="btn ghost" href="mailto:Kareem92nasr@yahoo.com">Kareem92nasr@yahoo.com</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/kareem-nasr-241757103" target="_blank" rel="noopener">LinkedIn</a>
+</div></div></section>
+</main>
 
-    const projects = [
-      { id:'classic-hall', title:'Classic Hall', category:'classic', desc:'Elegant classic hall designs with detailed finishes',
-        images:['classic-hall-1-view01-copy.jpg','classic-hall-1-view02-copy.jpg','classic-hall-1-view03-copy.jpg','classic-hall-1-view04-copy.jpg','classic-hall-1-view05-copy.jpg','classic-hall-1-view06-copy.jpg','classic-hall-1-view07-copy.jpg','classic-hall-1-view08-copy.jpg','classic-hall-1-view09-copy.jpg','classic-hall-1-view10-copy.jpg','classic-hall-1-view11-copy.jpg','classic-hall-1-view12-copy.jpg','classic-hall-1-view13-copy.jpg','classic-hall-1-view14-copy.jpg','classic-hall-1-view15-copy.jpg','classic-hall-1-view16-copy.jpg','classic-hall-1-view17-copy.jpg','classic-hall-1-view18-copy.jpg','classic-hall-1-view19-copy.jpg','classic-hall-1-view20-copy.jpg','classic-hall-1-view21-copy.jpg','classic-hall-1-view22-copy.jpg','classic-hall-1-view23-copy.jpg'] },
-      { id:'classic-bedroom', title:'Classic Bedroom', category:'classic', desc:'Luxurious classic bedroom designs with warm tones',
-        images:['classic-bedroom-12-view01-copy.jpg','classic-bedroom-12-view02-copy.jpg','classic-bedroom-12-view03-copy.jpg','classic-bedroom-12-view04-copy.jpg','classic-bedroom-12-view05-copy.jpg','classic-bedroom-12-view06-copy.jpg','classic-bedroom-12-view07-copy.jpg','classic-bedroom-12-view08-copy.jpg','classic-bedroom-12-view10-copy.jpg','classic-bedroom-12-view18-copy.jpg','classic-bedroom-12-view20-copy.jpg','classic-bedroom-12-view21-copy.jpg','classic-bedroom-12-view24-copy.jpg','classic-bedroom-12-view25-copy.jpg','classic-bedroom-1.jpgpsd.jpg','classic-bedroom-2.jpgpsd.jpg','classic-bedroom-3.jpgpsd.jpg','classic-bedroom-4.jpgpsd.jpg','classic-bedroom-5.jpgpsd.jpg','classic-bedroom-6.jpgpsd.jpg','classic-bedroom-7.jpg.jpg','classic-bedroom-8.jpg.jpg'] },
-      { id:'classic-majlis', title:'Classic Majlis', category:'classic', desc:'Opulent classic majlis seating areas',
-        images:['classic-majlis-1122111-view01-topaz-denoise-copy.jpg','classic-majlis-1122111-view02-topaz-denoise-copy.jpg','classic-majlis-1122111-view03-topaz-denoise-copy.jpg','classic-majlis-1122111-view07-topaz-denoise-copy.jpg','classic-majlis-1122111-view09-topaz-denoise-upscale-2x-copy.jpg','classic-majlis-1122111-view10-topaz-denoise-upscale-2x-copy.jpg','classic-majlis-1122111-view12-topaz-upscale-2x-copy.jpg','classic-majlis-1-view08-copy.jpg'] },
-      { id:'classic-bathroom', title:'Classic Bathroom', category:'classic', desc:'Marble-finish classic bathrooms',
-        images:['classic-bathroom-12-view14-copy.jpg','classic-bathroom-12-view15-copy.jpg','classic-bathroom-12-view16-copy.jpg'] },
-      { id:'classic-kitchen', title:'Classic Kitchen', category:'classic', desc:'Classic kitchen with custom cabinetry',
-        images:['classic-kitchen-1-view01-copy.jpg','classic-kitchen-1-view02-copy.jpg','classic-kitchen-1-view03-copy.jpg','classic-kitchen-1-view04-copy.jpg','classic-kitchen-1-view05-copy.jpg','classic-kitchen-1-view07-copy.jpg','classic-kitchen-1-view08-copy.jpg','classic-kitchen-1-view09-copy.jpg'] },
-      { id:'modern-hall', title:'Modern Hall', category:'modern', desc:'Contemporary open-plan hall designs',
-        images:['modern-hall-1-view01-copy.jpg','modern-hall-1-view02-copy.jpg','modern-hall-1-view03-copy.jpg','modern-hall-1-view04-copy.jpg','modern-hall-1-view05-copy.jpg','modern-hall-1-view06-copy.jpg','modern-hall-1-view07-copy.jpg','modern-hall-1-view08-copy.jpg','modern-hall-1-view09-copy.jpg','modern-hall-1-view10-copy.jpg','modern-hall-1-view11-copy.jpg','modern-hall-1-view12-copy.jpg','modern-hall-1-view13-copy.jpg','modern-hall-1-view14-copy.jpg','modern-hall-1-view15-copy.jpg','modern-hall-1-view16-copy.jpg','modern-hall-1-view17-copy.jpg','modern-hall-1-view18-copy.jpg','modern-hall-1-view19-copy.jpg','modern-hall-1-view20-copy.jpg','modern-hall-1-view21-copy.jpg','modern-hall-1-view22-copy.jpg','modern-hall-1-view23-copy.jpg','modern-hall-1-view24-copy.jpg'] },
-      { id:'modern-bedroom', title:'Modern Bedroom', category:'modern', desc:'Sleek modern bedroom designs',
-        images:['modern-bedroom-1-view01-copy.jpg','modern-bedroom-1-view01-copy-1.jpg','modern-bedroom-1-view01-copy-2.jpg','modern-bedroom-1-view02-copy.jpg','modern-bedroom-1-view03-copy.jpg','modern-bedroom-1-view04-copy.jpg','modern-bedroom-1-view04-copy-1.jpg','modern-bedroom-1-view05-copy.jpg','modern-bedroom-1-view06-copy.jpg','modern-bedroom-1-view08-copy.jpg','modern-bedroom-1-view08-copy-1.jpg','modern-bedroom-1-view09-copy.jpg','modern-bedroom-1-view09-copy-1.jpg','modern-bedroom-1-view09-copy-2.jpg','modern-bedroom-1-view10-copy.jpg','modern-bedroom-1-view11-copy.jpg','modern-bedroom-1-view12-copy.jpg','modern-bedroom-1-view12-copy-1.jpg','modern-bedroom-1-view13-copy.jpg','modern-bedroom-1-view13-copy-1.jpg','modern-bedroom-1-view15-copy.jpg'] },
-      { id:'modern-majlis', title:'Modern Majlis', category:'modern', desc:'Contemporary majlis seating arrangements',
-        images:['modern-majlis-1-view01-copy.jpg','modern-majlis-1-view02-copy.jpg','modern-majlis-1-view03-copy.jpg','modern-majlis-1-view04-copy.jpg','modern-majlis-1-view05-copy.jpg','modern-majlis-1-view06.jpg','modern-majlis-1-view07-copy.jpg','modern-majlis-1-view08-copy.jpg','modern-majlis-1-view09-copy.jpg','modern-majlis-1-view09-copy-1.jpg','modern-majlis-1-view02-copy-1.jpg','modern-majlis-1-view03-copy-1.jpg','modern-majlis-1-view04-copy-1.jpg','modern-majlis-1-view05-copy-1.jpg','modern-majlis-1-view06-copy.jpg','modern-majlis-1-view07-copy-1.jpg','modern-majlis-1-view08-copy-1.jpg','modern-majlis-1-view09-copy-2.jpg','modern-majlis-majlis-1.jpg','modern-majlis-majlis-2.jpg','modern-majlis-majlis-3.jpg','modern-majlis-majlis-4.jpg','modern-majlis-style.jpg'] },
-      { id:'modern-kitchen', title:'Modern Kitchen', category:'modern', desc:'Contemporary kitchen designs',
-        images:['modern-kitchen-1-view01-copy.jpg','modern-kitchen-1-view02-copy.jpg','modern-kitchen-1-view03-copy.jpg','modern-kitchen-1-view04-copy.jpg','modern-kitchen-1-view05-copy.jpg','modern-kitchen-1-view06-copy.jpg','modern-kitchen-1-view07-copy.jpg','modern-kitchen-1-view08-copy.jpg','modern-kitchen-1-view11-copy.jpg','modern-kitchen-1-view12-copy.jpg','modern-kitchen-1122111-view10-2-copy-topaz-upscale-2x.jpeg','modern-kitchen-1122111-view13-2-copy-topaz-upscale-2x.jpeg'] },
-      { id:'modern-bathroom', title:'Modern Bathroom', category:'modern', desc:'Modern bathrooms with premium fixtures',
-        images:['modern-bathrooms-1-view02-copy.jpg','modern-bathrooms-1-view05-copy.jpg','modern-bathrooms-1-view06-copy.jpg','modern-bathrooms-1-view07-copy-1.jpg','modern-bathrooms-1-view07-copy-2.jpg','modern-bathrooms-1-view10-copy-1.jpg','modern-bathrooms-1-view11-copy.jpg','modern-bathrooms-1-view15.jpgpsd.jpg','modern-bathrooms-1-view16-copy-1.jpg','modern-bathrooms-1-view16.jpgpsd.jpg','modern-bathrooms-1-view17.jpgpsd.jpg','modern-bathrooms-1-view18.jpgpsd.jpg'] },
-      { id:'classic-exterior', title:'Classic Exterior', category:'exterior', desc:'Architectural classic building elevations',
-        images:['classic-exterior-1-view01.jpg-copy55.jpg','classic-exterior-1-view10.jpgpsd.jpg','classic-exterior-1-view11.jpgpsd-copy55-copy.jpglast-update-2025.jpg'] },
-      { id:'modern-exterior', title:'Modern Exterior', category:'exterior', desc:'Contemporary exterior architecture',
-        images:['modern-exterior-1-view01-copy.jpg','modern-exterior-1-view01-copy-1.jpg','modern-exterior-1-view02-copy.jpg','modern-exterior-1-view02-copy-1.jpg','modern-exterior-1-view03-copy.jpg','modern-exterior-1-view03-copy-1.jpg','modern-exterior-1-view04-copy.jpg','modern-exterior-1-view05-copy.jpg'] },
-      { id:'landscape', title:'Landscape', category:'landscape', desc:'Outdoor landscape and garden design',
-        images:['landscape-1-view01-copy.jpg','landscape-1-view07-copy.jpg','landscape-1-view10-copy.jpg','landscape-1-view11-copy.jpg','landscape-1-view12-copy.jpg','landscape-1-view14-copy.jpg','landscape-1-view15-copy.jpg','landscape-1-view17-copy.jpg','landscape-1-view18-copy.jpg','landscape-1-view19-copy.jpg','landscape-1-view20-copy.jpg','landscape-1-view21-copy.jpg','landscape-1-view22-copy.jpg','landscape-1-view23-copy.jpg','landscape-1-view24-copy.jpg','landscape-1-2-copy.jpg','landscape-taleb-exterior-view02-copy.jpg','landscape-taleb-exterior-view08-copy.jpg','landscape-taleb-exterior-view09-copy.jpg','landscape-taleb-exterior-view11-copy.jpg','landscape-taleb-exterior-view11-view28-copy.jpg','landscape-taleb-exterior-view11-view29-copy.jpg','landscape-taleb-exterior-view11-view30-copy.jpg','landscape-taleb-exterior-view11-view31-copy.jpg','landscape-taleb-exterior-view11-view32-copy.jpg','landscape-taleb-exterior-view11-view33-copy.jpg','landscape-taleb-exterior-view13-copy.jpg','landscape-taleb-exterior-view17-copy.jpg','landscape-taleb-exterior-view25-copy.jpg','landscape-taleb-exterior-view26-copy.jpg','landscape-taleb-exterior-view27-copy.jpg'] },
-      { id:'moodboard', title:'Mood Boards', category:'moodboard', desc:'Concept mood boards for color selection',
-        images:['mood-board-gemini-generated-image-3yzb223yzb223yzb-copy-1.png','mood-board-gemini-generated-image-82gk5382gk5382gk-copy-1.png','mood-board-gemini-generated-image-8iijy98iijy98iij-copy-1.png'] }
-    ];
+<footer><div class="wrap foot">
+<span>© Kareem Nasr — Senior Interior Designer · Spaces in motion</span>
+<span class="sig" lang="ar">كريم نصر</span>
+</div></footer>
 
-    const heroSlides = document.getElementById('heroSlides');
-    const heroDots = document.getElementById('heroDots');
-    const galleryGrid = document.getElementById('galleryGrid');
-    const filterBtns = document.querySelectorAll('.gallery-filters button');
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+<button class="x" id="lbX" type="button" aria-label="Close">✕</button>
+<div class="stage"><img id="lbImg" alt=""></div>
+<div class="bar"><button id="lbPrev" type="button" aria-label="Previous image">‹</button><span id="lbCap"></span><button id="lbNext" type="button" aria-label="Next image">›</button></div>
+</div>
 
-    const featuredForHero = ['classic-hall-1-view13-copy.jpg','classic-bedroom-12-view01-copy.jpg','modern-hall-1-view06-copy.jpg','landscape-1-view12-copy.jpg','classic-majlis-1122111-view01-topaz-denoise-copy.jpg'];
+<script>
+var BASE='https://kanagm92-stack.github.io/kareem-nasr-portfolio/portfolio/images/';
+var DATA=[{"f": "classic-bathroom-12-view14-copy.jpg", "c": "bathrooms", "s": "Classic"}, {"f": "classic-bathroom-12-view15-copy.jpg", "c": "bathrooms", "s": "Classic"}, {"f": "classic-bathroom-12-view16-copy.jpg", "c": "bathrooms", "s": "Classic"}, {"f": "classic-bedroom-1.jpgpsd.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view01-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view02-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view03-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view04-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view05-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view06-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view07-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view08-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view10-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view18-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view20-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view21-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view24-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-12-view25-copy.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-2.jpgpsd.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-3.jpgpsd.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-4.jpgpsd.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-5.jpgpsd.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-6.jpgpsd.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-7.jpg.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-bedroom-8.jpg.jpg", "c": "bedrooms", "s": "Classic"}, {"f": "classic-exterior-1-view01.jpg-copy55.jpg", "c": "exterior", "s": "Classic"}, {"f": "classic-exterior-1-view10.jpgpsd.jpg", "c": "exterior", "s": "Classic"}, {"f": "classic-exterior-1-view11.jpgpsd-copy55-copy.jpglast-update-2025.jpg", "c": "exterior", "s": "Classic"}, {"f": "classic-hall-1-view01-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view02-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view03-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view04-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view05-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view06-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view07-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view08-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view09-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view10-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view11-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view12-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view13-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view14-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view15-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view16-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view17-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view18-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view19-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view20-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view21-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view22-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-hall-1-view23-copy.jpg", "c": "halls", "s": "Classic"}, {"f": "classic-kitchen-1-view01-copy.jpg", "c": "kitchens", "s": "Classic"}, {"f": "classic-kitchen-1-view02-copy.jpg", "c": "kitchens", "s": "Classic"}, {"f": "classic-kitchen-1-view03-copy.jpg", "c": "kitchens", "s": "Classic"}, {"f": "classic-kitchen-1-view04-copy.jpg", "c": "kitchens", "s": "Classic"}, {"f": "classic-kitchen-1-view05-copy.jpg", "c": "kitchens", "s": "Classic"}, {"f": "classic-kitchen-1-view07-copy.jpg", "c": "kitchens", "s": "Classic"}, {"f": "classic-kitchen-1-view08-copy.jpg", "c": "kitchens", "s": "Classic"}, {"f": "classic-kitchen-1-view09-copy.jpg", "c": "kitchens", "s": "Classic"}, {"f": "classic-majlis-1-view08-copy.jpg", "c": "majlis", "s": "Classic"}, {"f": "classic-majlis-1122111-view01-topaz-denoise-copy.jpg", "c": "majlis", "s": "Classic"}, {"f": "classic-majlis-1122111-view02-topaz-denoise-copy.jpg", "c": "majlis", "s": "Classic"}, {"f": "classic-majlis-1122111-view03-topaz-denoise-copy.jpg", "c": "majlis", "s": "Classic"}, {"f": "classic-majlis-1122111-view07-topaz-denoise-copy.jpg", "c": "majlis", "s": "Classic"}, {"f": "classic-majlis-1122111-view09-topaz-denoise-upscale-2x-copy.jpg", "c": "majlis", "s": "Classic"}, {"f": "classic-majlis-1122111-view10-topaz-denoise-upscale-2x-copy.jpg", "c": "majlis", "s": "Classic"}, {"f": "classic-majlis-1122111-view12-topaz-upscale-2x-copy.jpg", "c": "majlis", "s": "Classic"}, {"f": "exterior-1-view01-copy.jpg", "c": "exterior", "s": ""}, {"f": "exterior-1-view02-copy.jpg", "c": "exterior", "s": ""}, {"f": "exterior-1-view03-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-2-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view01-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view07-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view10-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view11-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view12-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view14-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view15-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view17-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view18-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view19-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view20-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view21-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view22-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view23-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-1-view24-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view02-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view08-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view09-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view11-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view11-view28-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view11-view29-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view11-view30-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view11-view31-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view11-view32-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view11-view33-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view13-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view17-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view25-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view26-copy.jpg", "c": "exterior", "s": ""}, {"f": "landscape-taleb-exterior-view27-copy.jpg", "c": "exterior", "s": ""}, {"f": "modern-bathrooms-1-view02-copy.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view05-copy.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view06-copy.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view07-copy-1.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view07-copy-2.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view07-copy.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view10-copy-1.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view10-copy.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view11-copy.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view15.jpgpsd.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view16-copy-1.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view16-copy.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view16.jpgpsd.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view17.jpgpsd.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bathrooms-1-view18.jpgpsd.jpg", "c": "bathrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view01-copy-1.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view01-copy-2.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view01-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view02-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view03-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view04-copy-1.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view04-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view05-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view06-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view08-copy-1.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view08-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view09-copy-1.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view09-copy-2.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view09-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view10-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view11-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view12-copy-1.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view12-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view13-copy-1.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view13-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-bedroom-1-view15-copy.jpg", "c": "bedrooms", "s": "Modern"}, {"f": "modern-exterior-1-view01-copy-1.jpg", "c": "exterior", "s": "Modern"}, {"f": "modern-exterior-1-view01-copy.jpg", "c": "exterior", "s": "Modern"}, {"f": "modern-exterior-1-view02-copy-1.jpg", "c": "exterior", "s": "Modern"}, {"f": "modern-exterior-1-view02-copy.jpg", "c": "exterior", "s": "Modern"}, {"f": "modern-exterior-1-view03-copy-1.jpg", "c": "exterior", "s": "Modern"}, {"f": "modern-exterior-1-view03-copy.jpg", "c": "exterior", "s": "Modern"}, {"f": "modern-exterior-1-view04-copy.jpg", "c": "exterior", "s": "Modern"}, {"f": "modern-exterior-1-view05-copy.jpg", "c": "exterior", "s": "Modern"}, {"f": "modern-hall-1-view01-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view01-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view02-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view02-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view03-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view03-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view04-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view04-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view05-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view05-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view06-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view06-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view07-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view07-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view08-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view08-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view09-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view09-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view10-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view10-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view11-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view11-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view12-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view12-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view13-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view13-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view14-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view14-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view15-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view15-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view16-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view16-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view17-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view17-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view18-copy-1.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view18-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view19-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view20-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view21-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view22-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view23-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-hall-1-view24-copy.jpg", "c": "halls", "s": "Modern"}, {"f": "modern-kitchen-1-view01-copy.jpg", "c": "kitchens", "s": "Modern"}, {"f": "modern-kitchen-1-view02-copy.jpg", "c": "kitchens", "s": "Modern"}, {"f": "modern-kitchen-1-view03-copy.jpg", "c": "kitchens", "s": "Modern"}, {"f": "modern-kitchen-1-view04-copy.jpg", "c": "kitchens", "s": "Modern"}, {"f": "modern-kitchen-1-view05-copy.jpg", "c": "kitchens", "s": "Modern"}, {"f": "modern-kitchen-1-view06-copy.jpg", "c": "kitchens", "s": "Modern"}, {"f": "modern-kitchen-1-view07-copy.jpg", "c": "kitchens", "s": "Modern"}, {"f": "modern-kitchen-1-view08-copy.jpg", "c": "kitchens", "s": "Modern"}, {"f": "modern-kitchen-1-view11-copy.jpg", "c": "kitchens", "s": "Modern"}, {"f": "modern-kitchen-1-view12-copy.jpg", "c": "kitchens", "s": "Modern"}, {"f": "modern-kitchen-1122111-view10-2-copy-topaz-upscale-2x.jpeg", "c": "kitchens", "s": "Modern"}, {"f": "modern-kitchen-1122111-view13-2-copy-topaz-upscale-2x.jpeg", "c": "kitchens", "s": "Modern"}, {"f": "modern-majlis-1-view01-copy.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view02-copy-1.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view02-copy.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view03-copy-1.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view03-copy.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view04-copy-1.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view04-copy.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view05-copy-1.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view05-copy.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view06-copy.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view06.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view07-copy-1.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view07-copy.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view08-copy-1.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view08-copy.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view09-copy-1.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view09-copy-2.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-1-view09-copy.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-majlis-1.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-majlis-2.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-majlis-3.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-majlis-4.jpg", "c": "majlis", "s": "Modern"}, {"f": "modern-majlis-style.jpg", "c": "majlis", "s": "Modern"}, {"f": "mood-board-gemini-generated-image-3yzb223yzb223yzb-copy-1.png", "c": "mood", "s": ""}, {"f": "mood-board-gemini-generated-image-3yzb223yzb223yzb-copy.png", "c": "mood", "s": ""}, {"f": "mood-board-gemini-generated-image-82gk5382gk5382gk-copy-1.png", "c": "mood", "s": ""}, {"f": "mood-board-gemini-generated-image-82gk5382gk5382gk-copy.png", "c": "mood", "s": ""}, {"f": "mood-board-gemini-generated-image-8iijy98iijy98iij-copy-1.png", "c": "mood", "s": ""}, {"f": "mood-board-gemini-generated-image-8iijy98iijy98iij-copy.png", "c": "mood", "s": ""}];
+var CATS=[['all','All Work'],['majlis','Majlis'],['halls','Halls'],['bedrooms','Bedrooms'],['kitchens','Kitchens'],['bathrooms','Bathrooms'],['exterior','Exterior & Landscape'],['mood','Mood Boards']];
+var LABEL={majlis:'Majlis',halls:'Hall',bedrooms:'Bedroom',kitchens:'Kitchen',bathrooms:'Bathroom',exterior:'Exterior & Landscape',mood:'Mood Board'};
+var cat='all',style='All',shown=24,filtered=DATA;
+var grid=document.getElementById('grid'),moreBtn=document.getElementById('more'),countEl=document.getElementById('count');
+function chip(parent,label,n,on,fn){var b=document.createElement('button');b.type='button';b.className='chip'+(on?' on':'');b.innerHTML=label+(n!=null?'<span class="n">'+n+'</span>':'');b.setAttribute('aria-pressed',on);b.onclick=fn;parent.appendChild(b);return b;}
+function renderFilters(){
+  var f=document.getElementById('filters');f.innerHTML='';
+  CATS.forEach(function(c){var n=c[0]==='all'?DATA.length:DATA.filter(function(d){return d.c===c[0]}).length;
+    chip(f,c[1],n,cat===c[0],function(){cat=c[0];shown=24;apply();});});
+  var s=document.getElementById('styles');s.innerHTML='';
+  ['All','Classic','Modern'].forEach(function(st){chip(s,st,null,style===st,function(){style=st;shown=24;apply();});});
+}
+function apply(){
+  filtered=DATA.filter(function(d){return (cat==='all'||d.c===cat)&&(style==='All'||d.s===style);});
+  renderFilters();renderGrid();
+}
+function renderGrid(){
+  grid.innerHTML='';
+  filtered.slice(0,shown).forEach(function(d,i){
+    var b=document.createElement('button');b.type='button';b.className='card';
+    b.setAttribute('aria-label','View '+(d.s?d.s+' ':'')+LABEL[d.c]+' image '+(i+1));
+    var img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src=BASE+d.f;
+    img.alt=(d.s?d.s+' ':'')+LABEL[d.c]+' interior designed by Kareem Nasr';
+    var cap=document.createElement('span');cap.className='cap';
+    cap.innerHTML='<span>'+LABEL[d.c]+'</span>'+(d.s?'<i>'+d.s+'</i>':'');
+    b.appendChild(img);b.appendChild(cap);
+    b.onclick=function(){openLb(i);};
+    grid.appendChild(b);
+  });
+  moreBtn.style.display=shown<filtered.length?'block':'none';
+  countEl.textContent='Showing '+Math.min(shown,filtered.length)+' of '+filtered.length+' images'+(cat==='all'&&style==='All'?' — the complete portfolio':'');
+}
+moreBtn.onclick=function(){shown+=24;renderGrid();};
+var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),cur=0;
+function openLb(i){cur=i;updateLb();lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbX').focus();}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+function updateLb(){var d=filtered[cur];lbImg.src=BASE+d.f;lbImg.alt=(d.s?d.s+' ':'')+LABEL[d.c]+' interior designed by Kareem Nasr';
+  lbCap.textContent=(d.s?d.s+' ':'')+LABEL[d.c]+' · '+(cur+1)+' / '+filtered.length;}
+function step(n){cur=(cur+n+filtered.length)%filtered.length;updateLb();}
+document.getElementById('lbX').onclick=closeLb;
+document.getElementById('lbPrev').onclick=function(){step(-1);};
+document.getElementById('lbNext').onclick=function(){step(1);};
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.className==='stage')closeLb();});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+var tx=null;
+lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null;},{passive:true});
+apply();
+</script>
 
-    let heroIdx = 0, heroTimer;
-    function buildHero() {
-      featuredForHero.forEach((img,i) => {
-        const div = document.createElement('div');
-        div.className = 'hero-slide' + (i===0?' active':'');
-        div.style.backgroundImage = `url(images/${img})`;
-        heroSlides.appendChild(div);
-        const dot = document.createElement('button');
-        if(i===0) dot.classList.add('active');
-        dot.addEventListener('click',()=>goToSlide(i));
-        heroDots.appendChild(dot);
-      });
-      startHeroTimer();
-    }
-    function goToSlide(idx) {
-      clearInterval(heroTimer);
-      document.querySelectorAll('.hero-slide').forEach((s,i)=>s.classList.toggle('active',i===idx));
-      document.querySelectorAll('.hero-dots button').forEach((d,i)=>d.classList.toggle('active',i===idx));
-      heroIdx = idx;
-      startHeroTimer();
-    }
-    function startHeroTimer() {
-      heroTimer = setInterval(()=>{ const slides = document.querySelectorAll('.hero-slide'); heroIdx = (heroIdx+1)%slides.length; goToSlide(heroIdx); },5000);
-    }
-    buildHero();
-
-    function renderGallery(filter) {
-      const filtered = filter==='all' ? projects : projects.filter(p=>p.category===filter);
-      galleryGrid.innerHTML = filtered.map((proj,pi)=>{
-        const thumb = `images/${proj.images[0]}`;
-        return `<div class="gallery-item" data-project='${JSON.stringify(proj).replace(/'/g,"&#39;")}' style="transition-delay:${pi*0.06}s">
-          <div class="img-wrap"><img src="${thumb}" alt="${proj.title}" loading="lazy">
-            <div class="overlay"><span class="tag">${proj.category} · ${proj.images.length} images</span></div></div>
-          <div class="info"><h3>${proj.title}</h3><p>${proj.desc}</p></div></div>`;
-      }).join('');
-      const items = document.querySelectorAll('.gallery-item');
-      const obs = new IntersectionObserver(entries=>{ entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}); },{threshold:0.1});
-      items.forEach(el=>obs.observe(el));
-      items.forEach(el=>{ el.addEventListener('click',()=>{ const proj = JSON.parse(el.dataset.project); openLightbox(proj,0); }); });
-    }
-    filterBtns.forEach(btn=>{ btn.addEventListener('click',()=>{ filterBtns.forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderGallery(btn.dataset.filter); }); });
-
-    const lightbox = document.getElementById('lightbox');
-    const lbImage = document.getElementById('lbImage');
-    const lbCounter = document.getElementById('lbCounter');
-    const lbClose = document.getElementById('lbClose');
-    const lbPrev = document.getElementById('lbPrev');
-    const lbNext = document.getElementById('lbNext');
-    let lbProject = null, lbIdx = 0;
-    function openLightbox(proj,idx) { lbProject=proj; lbIdx=idx; updateLightbox(); lightbox.classList.add('open'); document.body.style.overflow='hidden'; }
-    function updateLightbox() { if(!lbProject) return; lbImage.src=`images/${lbProject.images[lbIdx]}`; lbCounter.textContent=`${lbIdx+1} / ${lbProject.images.length} — ${lbProject.title}`; }
-    function closeLightbox() { lightbox.classList.remove('open'); document.body.style.overflow=''; }
-    lbClose.addEventListener('click',closeLightbox);
-    lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
-    document.addEventListener('keydown',e=>{
-      if(e.key==='Escape') closeLightbox();
-      if(e.key==='ArrowRight'&&lbProject){lbIdx=(lbIdx+1)%lbProject.images.length;updateLightbox();}
-      if(e.key==='ArrowLeft'&&lbProject){lbIdx=(lbIdx-1+lbProject.images.length)%lbProject.images.length;updateLightbox();}
-    });
-    lbPrev.addEventListener('click',()=>{if(!lbProject)return;lbIdx=(lbIdx-1+lbProject.images.length)%lbProject.images.length;updateLightbox();});
-    lbNext.addEventListener('click',()=>{if(!lbProject)return;lbIdx=(lbIdx+1)%lbProject.images.length;updateLightbox();});
-
-    renderGallery('all');
-  </script>
+<script>
+(function(){
+var header=document.getElementById('siteHeader'),menuBtn=document.getElementById('menuBtn');
+function onScroll(){header.classList.toggle('scrolled',window.scrollY>40);}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+menuBtn.addEventListener('click',function(){
+  var open=header.classList.toggle('menu-open');
+  menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'\u2715':'\u2630';
+  menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
+});
+document.querySelectorAll('#mobileMenu a').forEach(function(a){a.addEventListener('click',function(){
+  header.classList.remove('menu-open');menuBtn.textContent='\u2630';menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open menu');});});
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* collection counts + click-through to gallery filter */
+document.querySelectorAll('[data-count]').forEach(function(el){
+  var n=DATA.filter(function(d){return d.c===el.getAttribute('data-count');}).length;
+  el.textContent=n+' images \u00b7 Classic & Modern';
+});
+var catOrder=CATS.map(function(c){return c[0];});
+document.querySelectorAll('.coll-card').forEach(function(card){
+  card.addEventListener('click',function(){
+    var idx=catOrder.indexOf(card.getAttribute('data-cat'));
+    var chips=document.querySelectorAll('#filters .chip');
+    if(chips[idx])chips[idx].click();
+    document.getElementById('work').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  });
+});
+/* stagger gallery cards on every render */
+var grid=document.getElementById('grid');
+function stagger(){Array.prototype.forEach.call(grid.children,function(c,i){c.style.animationDelay=Math.min(i,15)*45+'ms';});}
+new MutationObserver(stagger).observe(grid,{childList:true});stagger();
+/* scroll reveals — with fallbacks so nothing can stay hidden */
+var targets=document.querySelectorAll('.sec-head,.about > div:last-child,.stat,.coll-card,.skill,.row,.hk,.contact .wrap,.filters,.stylebar');
+targets.forEach(function(el){el.classList.add('rv');});
+var revealEls=Array.prototype.slice.call(document.querySelectorAll('.rv,.rv-img'));
+function reveal(el){el.classList.add('in');}
+function revealInView(){
+  revealEls=revealEls.filter(function(el){
+    if(el.classList.contains('in'))return false;
+    var r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight*.96&&r.bottom>0){reveal(el);return false;}
+    return true;
+  });
+}
+if('IntersectionObserver' in window&&!reduced){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){reveal(e.target);io.unobserve(e.target);}});},{threshold:.05,rootMargin:'0px 0px -4% 0px'});
+  revealEls.forEach(function(el){io.observe(el);});
+  /* safety net: if the observer ever misses an on-screen element, catch it */
+  window.addEventListener('scroll',revealInView,{passive:true});
+  window.addEventListener('resize',revealInView);
+  setTimeout(revealInView,600);setTimeout(revealInView,1800);
+  /* final guarantee: nothing stays hidden, whatever happens */
+  setTimeout(function(){revealEls.forEach(reveal);revealEls=[];},6000);
+}else{
+  revealEls.forEach(reveal);
+}
+/* animated counters */
+var counted=false;
+function counters(){
+  if(counted)return;counted=true;
+  document.querySelectorAll('.stat b').forEach(function(b){
+    var m=b.textContent.match(/(\d+)(\+?)/);if(!m)return;
+    var end=+m[1],suffix=m[2],t0=null;
+    if(reduced){b.textContent=end+suffix;return;}
+    function tick(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);var e=1-Math.pow(1-p,3);
+      b.textContent=Math.round(end*e)+suffix;if(p<1)requestAnimationFrame(tick);}
+    requestAnimationFrame(tick);
+  });
+}
+var statsEl=document.querySelector('.stats');
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){counters();o.disconnect();}});},{threshold:.3}).observe(statsEl);
+/* gentle parallax: hero content + wide framed image */
+var heroInner=document.getElementById('heroInner'),wide=document.getElementById('wideImg'),ticking=false;
+function parallax(){
+  ticking=false;if(reduced)return;
+  var y=window.scrollY;
+  if(y<window.innerHeight){heroInner.style.transform='translateY('+(y*.18)+'px)';heroInner.style.opacity=Math.max(0,1-y/(window.innerHeight*.85));}
+  if(wide){var r=wide.parentElement.getBoundingClientRect();
+    if(r.bottom>0&&r.top<window.innerHeight){var p=(r.top+r.height/2-window.innerHeight/2)/window.innerHeight;
+      wide.style.transform='translateY('+(p*-46)+'px)';}}
+}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(parallax);}},{passive:true});
+parallax();
+})();
+</script>
 </body>
 </html>
